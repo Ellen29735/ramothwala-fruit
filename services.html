@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRUITS & VEGE | Shop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(/img/background.jpg);">
+        <div class="main-nav">
+            <ul class="nav-left">
+                <li ><a href="index.html">HOME</a></li>
+                <li class="active"><a href="services.html">PLACE ORDER</a></li>
+                <li><a href="about.html">ABOUT US</a></li>
+            </ul>
+            <div class="logo-right">
+                <a href="index.html"><img src="logo.png" alt="logo"></a>
+            </div>
+        </div>
+        <section class="product-grid">
+            <h2>Our Fresh FRUITS AND VEGE Products</h2>
+            <div class="grid-container">
+                
+                <div class="product-card">
+                    <img src="bananas.webp" alt="Cement">
+                    <h3>Bananas</h3>
+                    <p>Price: R5.99 per KG</p>
+                    <p>Size: per 1kg</p>
+                    <button class="btn">Add Item</button>
+                </div>
+                
+                <div class="product-card">
+                    <img src="carrots.png" alt="Cement">
+                    <h3>Carrots</h3>
+                    <p>Price: R14.99</p>
+                    <p>Size: 2kg</p>
+                    <button class="btn">Add Item</button>
+                </div>
+               
+                <div class="product-card">
+                    <img src="Cabbage.png" alt="Cement">
+                    <h3>Cabbage</h3>
+                    <p>Price: R19.99</p>
+                    <p>Size: 50kg</p>
+                    <button class="btn">Add Item</button>
+                </div>
+          
+                <div class="product-card">
+                    <img src="potatos.png" alt="Cement">
+                    <h3>Potatos</h3>
+                    <p>Price: R59.99</p>
+                    <p>Size: 7kg</p>
+                    <button class="btn">Add Item</button>
+                </div>
+                <div class="product-card">
+                    <img src="strawberry.png" alt="Cement">
+                    <h3>Strawberry</h3>
+                    <p>Price: R9.99</p>
+                    <p>Size: 500g</p>
+                    <button class="btn">Add Item</button>
+                </div>
+                <div class="product-card">
+                    <img src="pineaple.png" alt="Cement">
+                    <h3>Cement</h3>
+                    <p>Price: R11.99</p>
+                    <p>Size: 1.5kg</p>
+                    <button class="btn">Add Item</button>
+                </div>
+
+            </div>
+        </section>
+        <div class="order-summary-row">
+            <input type="text" id="customerName" placeholder="Enter your name">
+            <input type="text" id="customerSurname" placeholder="Enter Your Surname">
+            <input type="phone" id="PhoneNumber" placeholder="Enter Your Phone Number">
+            <p><strong>Total: R<span id="totalPrice">0.00</span></strong></p>
+            <button class="btn" onclick="placeOrder()">Place Order</button>
+            
+        </div>
+
+
+    </header>
+    <footer class="blur-footer">
+        <p>&copy; 2025 Ramothwala Fruits and Vegetables. All rights reserved.</p>
+    </footer>
+
+</body>
+<script>
+    let total = 0;
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const addButtons = document.querySelectorAll(".product-card .btn");
+
+        addButtons.forEach(button => {
+            button.addEventListener("click", function () {
+                const priceText = this.parentElement.querySelector("p").textContent;
+                const price = parseFloat(priceText.replace(/[^0-9.]/g, ''));
+                total += price;
+                document.getElementById("totalPrice").textContent = total.toFixed(2);
+            });
+        });
+    });
+
+    function placeOrder() {
+        const name = document.getElementById("customerName").value.trim();
+        if (!name) {
+            alert("❗ Please enter your name before placing an order.");
+            return;
+        }
+
+        alert(`✅ Thank you ${name} for your purchase!\nYour total is R${total.toFixed(2)}\nPlease come back again.`);
+        total = 0;
+        document.getElementById("totalPrice").textContent = "0.00";
+        document.getElementById("customerName").value = "";
+    }
+</script>
+
+
+</html>
